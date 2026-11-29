@@ -310,6 +310,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .card p { font-size: 14px; color: var(--text-2); }
 
+/* ---------- What I bring ---------- */
+
+.statement {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    max-width: 48rem;
+    margin-bottom: 20px;
+}
+.statement em {
+    font-style: normal;
+    color: var(--accent-ink);
+}
+.statement-sub {
+    font-size: 16px;
+    color: var(--text-2);
+    max-width: 40rem;
+}
+
 /* ---------- Process ---------- */
 
 .process-flow {
@@ -659,6 +679,7 @@ footer {
     .shot-front { width: 100%; margin-top: 0; }
 
     .section { padding: 64px 0; }
+    .statement { font-size: 26px; }
     .grid-2, .grid-3, .grid-4, .process-flow { grid-template-columns: 1fr; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
     .about-photo { max-width: 320px; }
