@@ -137,7 +137,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 90%;
     height: 140%;
     pointer-events: none;
-    background: radial-gradient(ellipse 60% 50% at 65% 40%, rgba(47, 60, 110, 0.85), transparent 72%);
+    background: radial-gradient(ellipse 62% 52% at 65% 40%, rgba(56, 72, 134, 1), transparent 74%);
     animation: drift-ink 44s var(--ease) infinite alternate;
     will-change: transform;
 }
@@ -151,7 +151,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 56%;
     height: 90%;
     pointer-events: none;
-    background: radial-gradient(ellipse 48% 42% at 60% 55%, rgba(227, 168, 78, 0.22), transparent 72%);
+    background: radial-gradient(ellipse 50% 44% at 60% 55%, rgba(227, 168, 78, 0.34), transparent 74%);
     animation: drift-lamp 56s var(--ease) infinite alternate;
     will-change: transform;
 }
@@ -689,7 +689,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 70%;
     height: 110%;
     pointer-events: none;
-    background: radial-gradient(ellipse 50% 45% at 60% 60%, rgba(47, 60, 110, 0.6), transparent 72%);
+    background: radial-gradient(ellipse 50% 45% at 60% 60%, rgba(56, 72, 134, 0.8), transparent 74%);
 }
 .section-contact .container { position: relative; z-index: 1; }
 
