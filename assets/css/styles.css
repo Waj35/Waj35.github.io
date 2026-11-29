@@ -194,9 +194,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .hero-stats dd { font-size: 13px; color: var(--text-3); }
 
-/* Hero visual: layered real product shots */
+/* Hero visual: layered real product shots on a 3D stage */
 
-.hero-visual { position: relative; min-height: 420px; }
+.hero-visual {
+    position: relative;
+    min-height: 420px;
+    perspective: 1400px;
+}
+
+.shot-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-9deg) rotateX(4deg);
+    transition: transform 400ms var(--ease);
+    will-change: transform;
+}
 
 .shot {
     border: 1px solid var(--hairline);
@@ -222,6 +234,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     top: 0;
     width: 62%;
     opacity: 0.85;
+    transform: translateZ(-60px);
 }
 .shot-back figcaption { display: none; }
 
@@ -230,6 +243,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 86%;
     margin-top: 72px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    transform: translateZ(30px);
     animation: rise 500ms var(--ease) 60ms both;
 }
 
@@ -249,6 +263,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes rise {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
+}
+@keyframes riseZ {
+    from { opacity: 0; transform: translateZ(30px) translateY(10px); }
+    to { opacity: 1; transform: translateZ(30px) translateY(0); }
+}
+.shot-front { animation-name: riseZ; }
+
+/* ---------- Interactive tilt and reveal ---------- */
+
+.tilt {
+    transition: transform 240ms var(--ease), background-color 160ms var(--ease);
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+.tilt.tilting { transition: transform 80ms linear; }
+
+.js-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+}
+.js-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 600ms var(--ease), transform 600ms var(--ease);
 }
 
 /* ---------- Trusted strip ---------- */
@@ -674,9 +712,10 @@ footer {
     .hero-grid { grid-template-columns: 1fr; gap: 48px; }
     .hero h1 { font-size: 36px; }
     .hero-stats { gap: 24px; }
-    .hero-visual { min-height: 0; }
+    .hero-visual { min-height: 0; perspective: none; }
+    .shot-stage { transform: none; }
     .shot-back { display: none; }
-    .shot-front { width: 100%; margin-top: 0; }
+    .shot-front { width: 100%; margin-top: 0; transform: none; animation-name: rise; }
 
     .section { padding: 64px 0; }
     .statement { font-size: 26px; }
@@ -695,5 +734,8 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
     .hero-copy, .shot-front { animation: none; }
+    .shot-stage { transform: none; transition: none; }
+    .tilt { transition: none; }
+    .js-reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
 }
