@@ -1,111 +1,29 @@
-// Mobile Sidebar
+// Mobile navigation
 const menuToggle = document.querySelector('.menu-toggle');
-const sidebar = document.querySelector('.sidebar');
-const menuIcon = menuToggle.querySelector('i');
+const navLinks = document.getElementById('navLinks');
 
 menuToggle.addEventListener('click', () => {
-    sidebar.classList.toggle('active');
-    
-    // Icon Toggle
-    if(sidebar.classList.contains('active')) {
-        menuIcon.classList.remove('fa-bars');
-        menuIcon.classList.add('fa-times');
-    } else {
-        menuIcon.classList.remove('fa-times');
-        menuIcon.classList.add('fa-bars');
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+navLinks.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
     }
 });
 
-// Carousel Logic
-const items = document.querySelectorAll('.carousel-item');
-const nextBtn = document.querySelector('.next-btn');
-const prevBtn = document.querySelector('.prev-btn');
-let currentIndex = 0;
-
-function updateCarousel() {
-    items.forEach((item, index) => {
-        // Reset
-        item.classList.remove('active', 'next', 'prev');
-        item.style.zIndex = '';
-        
-        if (index === currentIndex) {
-            item.classList.add('active');
-        } else if (index === (currentIndex + 1) % items.length) {
-            item.classList.add('next');
-        } else if (index === (currentIndex - 1 + items.length) % items.length) {
-            item.classList.add('prev');
-        }
-    });
-}
-
-if(items.length > 0) {
-    nextBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex + 1) % items.length;
-        updateCarousel();
-    });
-
-    prevBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex - 1 + items.length) % items.length;
-        updateCarousel();
-    });
-}
-
-// Smooth Scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+// Contact form: opens a prefilled email, no backend needed
+const form = document.getElementById('contactForm');
+if (form) {
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        // Mobile: Close menu on click
-        if(window.innerWidth <= 968) {
-            sidebar.classList.remove('active');
-            menuIcon.classList.remove('fa-times');
-            menuIcon.classList.add('fa-bars');
-        }
-
-        const target = document.querySelector(this.getAttribute('href'));
-        if(target) {
-            target.scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
+        const name = form.elements.name.value.trim();
+        const email = form.elements.email.value.trim();
+        const message = form.elements.message.value.trim();
+        const subject = encodeURIComponent('Project inquiry from ' + name);
+        const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+        window.location.href = 'mailto:wajahatirfan35@gmail.com?subject=' + subject + '&body=' + body;
     });
-});
-
-// Scroll Active State
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if(pageYOffset >= (sectionTop - sectionHeight / 3)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if(link.getAttribute('href').includes(current)) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// Scroll Reveal Animation
-const revealElements = document.querySelectorAll('.reveal');
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-});
-
-revealElements.forEach(el => revealObserver.observe(el));
+}
